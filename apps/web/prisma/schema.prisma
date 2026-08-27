@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                    String        @id @default(cuid())
+  email                 String        @unique
+  name                  String
+  passwordHash          String
+  balanceCents          Int           @default(0)
+  stripeCustomerId      String?
+  stripeConnectId       String?
+  createdAt             DateTime      @default(now())
+  orders                Order[]
+  positions             Position[]
+  transactions          Transaction[]
+}
+
+model Market {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  title       String
+  description String
+  category    String
+  status      String     @default("open")
+  closeTime   DateTime
+  resolution  String?
+  yesPrice    Int        @default(50)
+  volume      Int        @default(0)
+  liquidity   Int        @default(0)
+  imageUrl    String?
+  createdAt   DateTime   @default(now())
+  orders      Order[]
+  positions   Position[]
+  trades      Trade[]
+}
+
+model Order {
+  id           String   @id @default(cuid())
+  userId       String
+  marketId     String
+  side         String
+  type         String
+  priceCents   Int
+  quantity     Int
+  filledQty    Int      @default(0)
+  status       String   @default("open")
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id])
+  market       Market   @relation(fields: [marketId], references: [id])
+  buyTrades    Trade[]  @relation("BuyOrder")
+  sellTrades   Trade[]  @relation("SellOrder")
+
+  @@index([marketId, status])
+  @@index([userId])
+}
+
+model Position {
+  id          String @id @default(cuid())
+  userId      String
+  marketId    String
+  yesShares   Int    @default(0)
+  noShares    Int    @default(0)
+  avgYesCost  Int    @default(0)
+  avgNoCost   Int    @default(0)
+  user        User   @relation(fields: [userId], references: [id])
+  market      Market @relation(fields: [marketId], references: [id])
+
+  @@unique([userId, marketId])
+}
+
+model Trade {
+  id           String   @id @default(cuid())
+  marketId     String
+  buyOrderId   String
+  sellOrderId  String
+  side         String
+  priceCents   Int
+  quantity     Int
+  feeCents     Int      @default(0)
+  createdAt    DateTime @default(now())
+  market       Market   @relation(fields: [marketId], references: [id])
+  buyOrder     Order    @relation("BuyOrder", fields: [buyOrderId], references: [id])
+  sellOrder    Order    @relation("SellOrder", fields: [sellOrderId], references: [id])
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  userId      String
+  type        String
+  amountCents Int
+  description String
+  stripeId    String?
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+model PlatformRevenue {
+  id          String   @id @default(cuid())
+  amountCents Int
+  source      String
+  tradeId     String?
+  createdAt   DateTime @default(now())
+}

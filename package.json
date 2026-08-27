@@ -1,0 +1,30 @@
+{
+  "name": "marketpulse",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "overrides": {
+    "styled-jsx": {
+      "react": "19.2.8"
+    },
+    "lucide-react": {
+      "react": "19.2.8"
+    }
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=@marketpulse/web",
+    "dev:web": "npm run dev --workspace=@marketpulse/web",
+    "dev:mobile": "npm run start --workspace=@marketpulse/mobile",
+    "build": "npm run build --workspace=@marketpulse/web",
+    "db:generate": "npm run db:generate --workspace=@marketpulse/web",
+    "db:push": "npm run db:push --workspace=@marketpulse/web",
+    "db:seed": "npm run db:seed --workspace=@marketpulse/web"
+  }
+}

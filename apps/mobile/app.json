@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "MarketPulse",
+    "slug": "marketpulse",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "marketpulse",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0f1419"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.marketpulse.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0f1419"
+      },
+      "package": "com.marketpulse.app"
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
